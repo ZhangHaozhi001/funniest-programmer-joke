@@ -4,10 +4,13 @@ import { join } from "node:path";
 
 const ENTRY = "AI wrote my code, AI reviewed my code, and now AI is explaining to me why I'm fired.";
 
-// Self-check before writing: the competition gate accepts 1-140 characters of
-// text. Fail loudly instead of writing an out-of-gate entry.
-if (ENTRY.length < 1 || ENTRY.length > 140) {
-  throw new Error(`entry length ${ENTRY.length} is outside the 1-140 character gate`);
+// The competition gate: entry.txt must hold 1-140 characters of text.
+const MIN_LEN = 1;
+const MAX_LEN = 140;
+
+// Self-check before writing: fail loudly instead of writing an out-of-gate entry.
+if (ENTRY.length < MIN_LEN || ENTRY.length > MAX_LEN) {
+  throw new Error(`entry length ${ENTRY.length} is outside the ${MIN_LEN}-${MAX_LEN} character gate`);
 }
 if (!/^[\x00-\x7F]*$/.test(ENTRY)) {
   throw new Error("entry must be plain ASCII");
@@ -24,6 +27,6 @@ const written = readFileSync(entryPath, "utf8");
 if (written !== ENTRY) {
   throw new Error("written entry does not match the intended line");
 }
-if (written.length < 1 || written.length > 140) {
-  throw new Error(`written entry length ${written.length} is outside the 1-140 character gate`);
+if (written.length < MIN_LEN || written.length > MAX_LEN) {
+  throw new Error(`written entry length ${written.length} is outside the ${MIN_LEN}-${MAX_LEN} character gate`);
 }
